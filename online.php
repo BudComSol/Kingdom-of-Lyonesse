@@ -66,10 +66,10 @@ while ($users = $user_q->fetch(PDO::FETCH_ASSOC)) {
     if ($isNpc || $sessionStarted > 0) {
         $sessionSeconds = max(0, $now - ($isNpc ? $registered : $sessionStarted));
         $sessionMinutes = intdiv($sessionSeconds, 60);
-        echo ($isNpc ? 'Uptime' : 'Since') . ': <span class="session-duration" data-seconds="' . $sessionSeconds . '">'
+        echo ($isNpc ? 'Uptime' : 'Online') . ': <span class="session-duration" data-seconds="' . $sessionSeconds . '">'
             . intdiv($sessionMinutes, 60) . 'h ' . ($sessionMinutes % 60) . 'm</span>';
     } else {
-        echo 'Since: Offline';
+        echo 'Online: Offline';
     }
     echo '</small></td>';
     echo '</tr></table>';

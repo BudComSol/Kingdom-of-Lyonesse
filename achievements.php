@@ -132,6 +132,7 @@ if (isset($_GET['claim'])) {
 head("Hero Achievements & Titles", $uid);
 ?>
 
+<div class="achievements-page" style="max-width: 420px; margin: 0 auto; text-align: center;">
 <div class="tophead cntr">
     <div class="title cntr"><span class="color">Hero Achievements & Renowned Titles</span></div>
     <div class="hrs"></div>
@@ -180,6 +181,7 @@ head("Hero Achievements & Titles", $uid);
 
 <a href="/profile.php" class="tophead cntr">← Back to Hero Profile</a>
 
+</div>
 <?php
 foot($uid);
 ?>

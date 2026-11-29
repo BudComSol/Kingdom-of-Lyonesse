@@ -35,6 +35,9 @@ if (isset($_GET['open'])) {
 }
 
 head("Equipment - " . $us['login'], $uid);
+?>
+<div class="equipment-page" style="max-width: 420px; margin: 0 auto; text-align: center;">
+<?php
 
 $dat = array('1' => 'Common', '2' => 'Rare', '3' => 'Epic', '4' => 'Legendary', '5' => 'Mythic');
 $dat2 = array('1' => 'Common', '2' => 'Rare', '3' => 'Epic', '4' => 'Legendary', '5' => 'Mythic');
@@ -109,6 +112,7 @@ if (isset($_GET['view'])) {
     <?php } ?>
 
     <a href="/item.php?id=<?php echo $id; ?>" class="tophead cntr">← Back to Equipment</a>
+    </div>
 <?php
     foot($uid);
     exit();
@@ -170,6 +174,7 @@ for ($i = 1; $i <= 8; $i++) {
 
 <a href="/profile.php?id=<?php echo $id; ?>" class="tophead cntr">← Back to Profile</a>
 
+</div>
 <?php
 foot($uid);
 ?>

@@ -110,8 +110,8 @@ $errors = stream_get_contents($pipes[2]);
 fclose($pipes[1]);
 fclose($pipes[2]);
 check(proc_close($process) === 0, "Render failed: $errors");
-check(str_contains($output, '>1h 1m</span>'), 'Session or activity was rendered incorrectly');
+check(str_contains($output, 'Online: <span class="session-duration"') && str_contains($output, '>1h 1m</span>'), 'Online session duration was rendered incorrectly');
 check(preg_match('/Uptime: <span class="session-duration" data-seconds="75[2-4][0-9]">2h 5m<\/span>/', $output) === 1, 'NPC uptime was not rendered from creation');
-check(substr_count($output, 'Since: Offline') === 2, 'Players without sessions should be shown as Offline');
+check(substr_count($output, 'Online: Offline') === 2, 'Players without sessions should be shown as Offline');
 
 echo "Online session tests passed\n";
