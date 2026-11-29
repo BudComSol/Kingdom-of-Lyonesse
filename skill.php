@@ -109,6 +109,9 @@ if ($skill >= 1 && $color >= 1 && !$info4) {
     }
 
     head("Equip Ability", $uid);
+?>
+    <div class="skill-page" style="max-width: 420px; margin: 0 auto; text-align: center;">
+<?php
 
     $kill1  = intval(($user['kill'] ?? 0) * 5);
     $kill   = intval($skills_info['param'] * $kill1 / 100);
@@ -186,6 +189,7 @@ if ($skill >= 1 && $color >= 1 && !$info4) {
     }
 ?>
     <a href="?type=<?php echo $type; ?>" class="tophead cntr">← Back to Abilities</a>
+    </div>
 <?php
     foot($uid);
     exit();
@@ -195,6 +199,9 @@ if ($skill >= 1 && $color >= 1 && !$info4) {
 // 4. MAIN VIEW: ABILITY LISTING & UPGRADES
 // ---------------------------------------------------------------------
 head("Abilities", $uid);
+?>
+<div class="skill-page" style="max-width: 420px; margin: 0 auto; text-align: center;">
+<?php
 
 if ($type == 1) {
     $name = 'Assassin Abilities';
@@ -237,7 +244,7 @@ if ($type == 1) {
     <div class="hrs"></div>
 </div>
 
-<div class="tophead2">
+<div class="tophead2" style="text-align: left;">
     Filter: <a href="?type=<?php echo $link; ?>"><u><b><?php echo $name; ?></b></u> (Click to cycle)</a>
     <span style="float: right;">
         <img src="/images/skills.png" width="16" height="16" alt="Ability Points"> AP: <span class="orange"><b><?php echo $user['skills'] ?? 0; ?></b></span>
@@ -320,5 +327,8 @@ for ($i = $coll; $i <= $coll2; $i++) {
 <?php
 }
 
+?>
+</div>
+<?php
 foot($uid);
 ?>
