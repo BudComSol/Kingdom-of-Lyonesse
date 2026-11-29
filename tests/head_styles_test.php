@@ -128,7 +128,13 @@ foreach ([0, 1, 3] as $adminLevel) {
     );
     check(str_contains($leftSidebar, '<div class="sidebar_hero_name" style="font-size: 0.75rem; white-space: nowrap;"><a href="/profile.php?id=1">Knight &lt;the Bold&gt; - Barbarian</a></div>'), 'Escaped hero name and faction should appear on one line beneath the avatar');
     check(str_contains($leftSidebar, '<a href="/factions.php" title="Change Faction">') && str_contains($leftSidebar, 'src="/images/factions/1.png"'), 'Faction portrait and change link missing from sidebar');
-    check(str_contains($rightSidebar, '<span class="sidebar_nav_text">Kingdom Town Hall</span>'), 'Kingdom Town Hall link should remain in the right sidebar');
+    check(str_contains($rightSidebar, '<span class="sidebar_nav_text">Town Square</span>'), 'Town Square link should remain in the right sidebar');
+    preg_match_all('/<span class="sidebar_nav_text">(.*?)<\/span>/s', $rightSidebar, $rightLabels);
+    $rightLabels = array_map('trim', $rightLabels[1]);
+    $rightLabels = array_values(array_filter($rightLabels, static fn($label) => $label !== 'Admin'));
+    $sortedRightLabels = $rightLabels;
+    sort($sortedRightLabels, SORT_STRING);
+    check($rightLabels === $sortedRightLabels, 'Right sidebar links should be ordered alphabetically');
     check(str_contains($rightSidebar, 'href="/update.php"') === ($adminLevel === 3), 'Admin link visibility does not match admin panel access');
     if ($adminLevel === 3) {
         check(str_contains($rightSidebar, $gap . "\n        " . '<a class="sidebar_nav_item" href="/update.php">'), 'Admin link gap missing from right sidebar');
