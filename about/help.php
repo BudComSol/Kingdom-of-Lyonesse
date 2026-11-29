@@ -71,7 +71,7 @@
         <li><a href="/ref.php">Invite Friends</a> — open your referral information.</li>
         <li><a href="/settings.php">Settings</a> — manage available account and game preferences.</li>
     </ul>
-    <p>The side menu provides quick links to your Profile, Equipment, Abilities, Achievements, Clan Castle, Daily Rewards, Ruby Exchange, and Town Hall. The small envelope opens your Mailbox, and the footer links to News, Chat, Online, this guide, and Settings.</p>
+    <p>The side menu provides quick links to your Profile, Equipment, Abilities, Achievements, Clan Castle, Daily Rewards, Ruby Exchange, and Town Square. The small envelope opens your Mailbox, and the footer links to News, Chat, Online, this guide, and Settings.</p>
 </div>
 
 <div class="tophead2">
