@@ -32,7 +32,7 @@ if (extension_loaded('session')) {
     }
 }
 $success = false;
-$values = ['DB_HOST' => 'localhost', 'DB_PORT' => '3306', 'DB_NAME' => '', 'DB_USER' => ''];
+$values = ['DB_HOST' => 'localhost', 'DB_PORT' => '3306', 'DB_NAME' => '', 'DB_USER' => '', 'BASE_URL' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($values as $key => $default) {
@@ -181,7 +181,14 @@ function installEscape($value) {
                 </div>
             </fieldset>
             <fieldset>
-                <legend><span>02</span> Secure Your Realm</legend>
+                <legend><span>02</span> Public Address</legend>
+                <label>Public Game URL
+                    <input name="BASE_URL" type="url" required value="<?= installEscape($values['BASE_URL']) ?>" placeholder="https://game.example.com" autocomplete="url">
+                </label>
+                <p class="hint">Enter the trusted public URL players use to reach the game. It is included in account confirmation links; use HTTPS for production.</p>
+            </fieldset>
+            <fieldset>
+                <legend><span>03</span> Secure Your Realm</legend>
                 <label>Application Secret Key
                     <div class="key-field"><input name="APP_KEY" id="app-key" type="password" minlength="32" placeholder="Leave blank to generate securely" autocomplete="new-password"><button type="button" id="generate-key">Generate</button></div>
                 </label>

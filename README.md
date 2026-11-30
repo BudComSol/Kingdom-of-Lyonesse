@@ -188,12 +188,12 @@ SESSION_SAMESITE=Lax
 SESSION_NAME=LYONESSE_SESSID
 ```
 
-For a fresh browser setup, the installer writes this file automatically with the database values and a generated `APP_KEY`; you do not need to copy `.env.example` first. The saved values use production defaults (`APP_ENV=production`, `APP_DEBUG=false`, and `SESSION_SECURE=true` for HTTPS or `false` for plain HTTP). `.env.example` is a manual-reference template and may be used for development or custom deployments.
+For a fresh browser setup, the installer asks for the public game URL and writes it into this file with the database values and a generated `APP_KEY`; you do not need to copy `.env.example` first. The saved values use production defaults (`APP_ENV=production`, `APP_DEBUG=false`, and `SESSION_SECURE=true` for HTTPS or `false` for plain HTTP). `.env.example` is a manual-reference template and may be used for development or custom deployments.
 
 Database credentials can also be supplied through server environment variables. The installer detects `DB_NAME` and `DB_USER` as an externally configured installation and redirects to `/` instead of opening setup. Existing server variables take precedence over values in `.env`, so avoid conflicting credentials in both locations.
 
 > [!TIP]
-> **Automatic Base URL (`BASE_URL=auto`):** The application derives the scheme and host from the current request. It does not detect an installation subfolder; deploy at the web root or configure routing and asset paths for your subfolder deployment. For production HTTPS, ensure your web server or trusted proxy reports the correct scheme, or set `BASE_URL` explicitly.
+> **Automatic Base URL (`BASE_URL=auto`):** The application derives the scheme and host from the current request. It does not detect an installation subfolder; deploy at the web root or configure routing and asset paths for your subfolder deployment. For production HTTPS, ensure your web server or trusted proxy reports the correct scheme, or set `BASE_URL` explicitly. Account confirmation requires an explicit public URL, which the installer collects.
 
 **Account confirmation:** Set `BASE_URL` explicitly to the trusted public HTTPS URL and configure PHP's `mail()` transport to deliver outgoing email. Saving a guest hero sends a confirmation link valid for 24 hours; the account and bonus are activated only after confirmation. A guest can submit the save form again for a new link. Existing saved accounts are unaffected. For existing installations, back up the database and run `php migrate.php` before deploying this change.
 

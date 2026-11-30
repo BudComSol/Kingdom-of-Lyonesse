@@ -30,7 +30,7 @@ function installerRequirements($root) {
 
 function installerSettings($input) {
     $values = [];
-    foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASS', 'APP_KEY'] as $key) {
+    foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASS', 'APP_KEY', 'BASE_URL'] as $key) {
         $value = $input[$key] ?? '';
         if (!is_string($value) || preg_match('/[\x00-\x1f\x7f]/', $value)) {
             throw new InvalidArgumentException('Settings must be text without control characters.');
@@ -45,6 +45,13 @@ function installerSettings($input) {
     }
     if (!preg_match('/^[a-zA-Z0-9_-]+$/D', $values['DB_NAME']) || $values['DB_USER'] === '') {
         throw new InvalidArgumentException('Enter a database name (letters, numbers, underscores or hyphens) and database user.');
+    }
+    $urlParts = parse_url($values['BASE_URL']);
+    if (!$urlParts || !in_array($urlParts['scheme'] ?? '', ['http', 'https'], true)
+        || empty($urlParts['host']) || isset($urlParts['user']) || isset($urlParts['pass'])
+        || isset($urlParts['query']) || isset($urlParts['fragment'])
+        || !filter_var('admin@' . $urlParts['host'], FILTER_VALIDATE_EMAIL)) {
+        throw new InvalidArgumentException('Enter the public game URL, including http:// or https://, without credentials, query, or fragment.');
     }
     if ($values['APP_KEY'] === '') {
         $values['APP_KEY'] = bin2hex(random_bytes(32));
@@ -132,12 +139,14 @@ function installerSaveConfiguration($root, $settings, $secure) {
     if (installationConfigured($root)) {
         throw new RuntimeException('The game is already configured. The installer will not replace its settings.');
     }
+    if (!isset($settings['BASE_URL']) || !is_string($settings['BASE_URL']) || $settings['BASE_URL'] === '') {
+        throw new InvalidArgumentException('Enter the public game URL, including http:// or https://.');
+    }
     $settings += [
         'DB_CHARSET' => 'utf8mb4',
         'APP_NAME' => 'Kingdom of Lyonesse',
         'APP_ENV' => 'production',
         'APP_DEBUG' => 'false',
-        'BASE_URL' => 'auto',
         'SESSION_NAME' => 'LYONESSE_SESSID',
         'SESSION_LIFETIME' => '2592000',
         'SESSION_SECURE' => $secure ? 'true' : 'false',
