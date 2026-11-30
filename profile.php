@@ -100,7 +100,7 @@ if (($users['id_clan'] ?? 0) > 0) {
 
 <div class="tophead cntr">
     <span class="lime">Level: <?php echo $users['level']; ?></span> &nbsp;|&nbsp;
-    Daily Streak: <span class="yellow"><b><?php echo (int)($users['daily_streak'] ?? 0); ?> / 7 Days</b></span><br>
+    Daily Streak: <span class="yellow"><b><?php echo (int)($users['daily_streak'] ?? 0); ?> / 30 Days</b></span><br>
     <?php if ($uid == $id) { ?>
         <span class="orange">Exp: <?php echo $users['exp']; ?> / <?php echo $level[$users['level']] ?? 100; ?></span><br>
         <img src="/images/stat.png" width="15px" height="15px" alt=""> <a onclick="{ showSmilies(); return false; }" href="?"><small><span class="color">View Resources</span></small></a>
