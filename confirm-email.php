@@ -48,7 +48,7 @@ head('Confirm Email', $uid);
     <div class="title cntr"><span class="color">Confirm Email</span></div>
     <?php if ($message !== '') { ?>
         <p><?php echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8'); ?></p>
-        <a href="/">Return to the game</a>
+        <a href="/">Return To The Game</a>
     <?php } else { ?>
         <p>Confirm your email address to save your hero account and claim your bonus.</p>
         <form method="post" action="/confirm-email.php">
