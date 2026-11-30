@@ -73,7 +73,7 @@ if (isset($_GET['view'])) {
         $param = "Better: <font color='lime'>+" . ($param_2 - $param_1) . "</font>";
     }
 ?>
-    <div class="tophead">
+    <div class="tophead cntr">
         <div class="ohh">
             <img class="imgItem<?php echo $item['set']; ?>" src="<?php echo itemImageUrl($item); ?>" width="50" height="50" alt="">
         </div>
@@ -87,7 +87,7 @@ if (isset($_GET['view'])) {
         </small>
     </div>
 
-    <div class="tophead">
+    <div class="tophead cntr">
         <img src="/images/type<?php echo $item['set']; ?>.png" alt=""> <font color="<?php echo $color[$item['set']] ?? '#fff'; ?>"><?php echo $dat[$item['set']] ?? 'Common'; ?> Quality</font><br>
         <?php
         if ($item['rune'] >= 1) {
@@ -99,7 +99,7 @@ if (isset($_GET['view'])) {
         <br><img src="/images/shop.png" width="17" height="17"> Forge Level: <a href="/shop.php?loc=2"><span class="orange">+<?php echo $item['smitch']; ?></span></a>
     </div>
 
-    <div class="tophead">
+    <div class="tophead cntr">
         <img src="/images/power.png" width="15px" height="15px"> Power: <?php echo $item['power']; ?><br>
         <img src="/images/block.png" width="15px" height="15px"> Defense: <?php echo $item['block']; ?><br>
         <img src="/images/health.png" width="15px" height="15px"> Health: <?php echo $item['health']; ?><br>
@@ -133,14 +133,14 @@ for ($i = 1; $i <= 8; $i++) {
             $param = "Better: <font color='lime'>+" . ($param_2 - $param_1) . "</font>";
         }
 ?>
-        <div class="tophead">
+        <div class="tophead cntr">
             <div class="ohh">
                 <img class="imgItem<?php echo $item['set']; ?>" src="<?php echo itemImageUrl($item); ?>" width="50" height="50" alt="">
             </div>
             <a href="?id=<?php echo $id; ?>&view=<?php echo $item['id']; ?>"><font color="<?php echo $color[$item['set']] ?? '#fff'; ?>"><u><?php echo htmlspecialchars($item['name']); ?></u></font></a>
             <small>(+<?php echo $item['smitch']; ?> Forge)
             <?php if ($uid == $id) { ?>
-                <span style="float: right;"><a href="?id=<?php echo $id; ?>&open=<?php echo $item['id']; ?>"><span class="orange">[Unequip]</span></a></span>
+                <a href="?id=<?php echo $id; ?>&open=<?php echo $item['id']; ?>"><span class="orange">[Unequip]</span></a>
             <?php } ?>
             </small>
             <br>
@@ -152,8 +152,8 @@ for ($i = 1; $i <= 8; $i++) {
 <?php
     } else {
 ?>
-        <div class="tophead">
-            <table>
+        <div class="tophead cntr">
+            <table style="margin: 0 auto;">
                 <tr>
                     <td class="w1px">
                         <span class="items-list">
