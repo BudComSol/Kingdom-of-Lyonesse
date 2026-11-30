@@ -132,9 +132,9 @@ if (isset($_GET['claim'])) {
 head("Hero Achievements & Titles", $uid);
 ?>
 
-<div class="achievements-page" style="max-width: 420px; margin: 0 auto; text-align: center;">
-<div class="tophead cntr">
-    <div class="title cntr"><span class="color">Hero Achievements & Renowned Titles</span></div>
+<div class="achievements-page" style="max-width: 420px; margin: 0 auto; text-align: left;">
+<div class="tophead">
+    <div class="title"><span class="color">Hero Achievements & Renowned Titles</span></div>
     <div class="hrs"></div>
     <small><font color="#a4b0be">Complete heroic deeds across Lyonesse to unlock prestige titles and treasure rewards!</font></small>
     <br><br>
@@ -179,7 +179,7 @@ head("Hero Achievements & Titles", $uid);
     <?php } ?>
 </div>
 
-<a href="/profile.php" class="tophead cntr">← Back to Hero Profile</a>
+<a href="/profile.php" class="tophead">← Back to Hero Profile</a>
 
 </div>
 <?php
