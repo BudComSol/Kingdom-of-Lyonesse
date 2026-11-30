@@ -32,6 +32,10 @@ check(
 );
 foreach ([$sourceStylesheet, $minifiedStylesheet] as $stylesheet) {
     check(
+        preg_match('/(?:^|})\s*body\s*\{[^}]*min-height\s*:/s', $stylesheet) === 0,
+        'The central page panel should size to its content rather than the viewport'
+    );
+    check(
         preg_match('/@media screen and \(max-width: 960px\).*?\.comp_menu_right\s*>\s*\.tophead2\.cntr\s*\{[^}]*height:\s*158\.42px;/s', $stylesheet) === 1,
         'Energy timers should remain vertically centered on mobile'
     );
