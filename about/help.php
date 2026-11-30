@@ -8,7 +8,7 @@
     <div class="title cntr"><span class="color">Your First Steps</span></div>
     <ol>
         <li><b>Finish the introduction.</b> The opening story leads into a short tutorial. Choose your hero name and gender when prompted.</li>
-        <li><b>Save your hero account.</b> Quick start creates a hero so you can begin immediately. Use the Save Game option to link it to an email and credentials so you can sign in again; the save page displays its current bonus.</li>
+        <li><b>Save your hero account.</b> Quick start creates a hero so you can begin immediately. Use Save Game and confirm the email address to link your credentials and claim the displayed bonus. The confirmation link expires after 24 hours; request a new one from your guest hero if needed.</li>
         <li><b>Claim daily rewards.</b> Visit Daily Rewards when available and keep a daily login streak for progressively better rewards.</li>
         <li><b>Explore safely.</b> Start in the Dark Forest, choose a monster you can handle, and use your abilities during combat. Victories grant experience, coins, a material, and a tournament point; a defeat still gives consolation experience and coins, but ends the fight without its victory rewards. You do not lose coins or gear, though you must recover your health before fighting again.</li>
         <li><b>Improve your hero.</b> Spend coins and gathered materials in the Market Square, equip better gear, train abilities, and check your Profile to see your stats and progress.</li>

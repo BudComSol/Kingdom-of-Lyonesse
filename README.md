@@ -195,6 +195,8 @@ Database credentials can also be supplied through server environment variables. 
 > [!TIP]
 > **Automatic Base URL (`BASE_URL=auto`):** The application derives the scheme and host from the current request. It does not detect an installation subfolder; deploy at the web root or configure routing and asset paths for your subfolder deployment. For production HTTPS, ensure your web server or trusted proxy reports the correct scheme, or set `BASE_URL` explicitly.
 
+**Account confirmation:** Set `BASE_URL` explicitly to the trusted public HTTPS URL and configure PHP's `mail()` transport to deliver outgoing email. Saving a guest hero sends a confirmation link valid for 24 hours; the account and bonus are activated only after confirmation. A guest can submit the save form again for a new link. Existing saved accounts are unaffected. For existing installations, back up the database and run `php migrate.php` before deploying this change.
+
 For local development over plain HTTP, set `SESSION_SECURE=false`; use `true` for HTTPS deployments so browsers send the session cookie only over HTTPS.
 
 ### PayPal Checkout

@@ -11,7 +11,7 @@ head("Privacy Policy", $uid);
 <div class="tophead">
     <b>Information We Process</b><br><br>
     When you create or use a hero, the game processes your hero name, account credentials, and gameplay information such as character progress, settings, messages, and activity needed to provide the service. Passwords are stored as password hashes, not as plain text.<br><br>
-    If you save and link a guest hero, you provide an email address. It is stored with your account and used for account recovery. When a guest hero is created, the game also records the IP address supplied by the web server.<br><br>
+    If you save and link a guest hero, you provide an email address. It is stored with your account and used for email confirmation and account recovery. When a guest hero is created, the game also records the IP address supplied by the web server.<br><br>
     The game uses an essential session cookie to keep you signed in. It is configured as HttpOnly and SameSite=Lax, and its lifetime depends on the service configuration. A separate cookie stores your cookie-consent choice for six months.
 </div>
 

@@ -259,6 +259,10 @@ try {
             ");
         }
         $newCols = [
+            'pending_email' => "ALTER TABLE `users` ADD COLUMN `pending_email` varchar(300) NOT NULL DEFAULT ''",
+            'pending_password' => "ALTER TABLE `users` ADD COLUMN `pending_password` varchar(255) NOT NULL DEFAULT ''",
+            'email_confirmation_hash' => "ALTER TABLE `users` ADD COLUMN `email_confirmation_hash` char(64) NOT NULL DEFAULT ''",
+            'email_confirmation_expires' => "ALTER TABLE `users` ADD COLUMN `email_confirmation_expires` int(11) NOT NULL DEFAULT 0",
             'session_started'  => "ALTER TABLE `users` ADD COLUMN `session_started` int(11) NOT NULL DEFAULT 0",
             'id_clan'          => "ALTER TABLE `users` ADD COLUMN `id_clan` int(11) NOT NULL DEFAULT 0",
             'daily_streak'     => "ALTER TABLE `users` ADD COLUMN `daily_streak` int(11) NOT NULL DEFAULT 0",
