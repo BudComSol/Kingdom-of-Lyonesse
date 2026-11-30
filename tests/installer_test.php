@@ -15,11 +15,12 @@ function rejects($callback, $message) {
     throw new RuntimeException($message);
 }
 
-$input = ['DB_HOST' => 'localhost', 'DB_PORT' => '3306', 'DB_NAME' => 'lyonesse_test', 'DB_USER' => 'test', 'DB_PASS' => ''];
+$input = ['DB_HOST' => 'localhost', 'DB_PORT' => '3306', 'DB_NAME' => 'lyonesse_test', 'DB_USER' => 'test', 'DB_PASS' => '', 'BASE_URL' => 'https://game.example.test'];
 $settings = installerSettings($input);
 check(strlen($settings['APP_KEY']) === 64 && ctype_xdigit($settings['APP_KEY']), 'Blank secret must generate a secure key');
 check($settings['APP_KEY'] !== installerSettings($input)['APP_KEY'], 'Generated keys must be unique');
 check(installerSettings($input + ['APP_KEY' => str_repeat('k', 32)])['APP_KEY'] === str_repeat('k', 32), 'Entered secret was replaced');
+check($settings['BASE_URL'] === $input['BASE_URL'], 'Public URL was not retained');
 foreach ([
     ['DB_HOST' => 'localhost;dbname=other'],
     ['DB_NAME' => 'test;other'],
@@ -31,9 +32,15 @@ foreach ([
     ['DB_PASS' => ['not text']],
     ['APP_KEY' => 'too-short'],
     ['APP_KEY' => ' ' . str_repeat('k', 32)],
+    ['BASE_URL' => 'auto'],
+    ['BASE_URL' => 'ftp://game.example.test'],
+    ['BASE_URL' => 'https://user@game.example.test'],
+    ['BASE_URL' => 'https://game.example.test/?redirect=elsewhere'],
+    ['BASE_URL' => 'https://game.example.test/#fragment'],
 ] as $invalid) {
     rejects(fn() => installerSettings(array_replace($input, $invalid)), 'Invalid setting was accepted');
 }
+rejects(fn() => installerSettings(array_diff_key($input, ['BASE_URL' => true])), 'Missing public URL was accepted');
 
 $statements = iterator_to_array(installerStatements(
     "-- ignore ;\nCREATE TABLE `example` (`text` TEXT); /* ignore ; */\n"
@@ -49,7 +56,7 @@ check(count(array_filter($dumpStatements, fn($sql) => str_starts_with($sql, 'INS
 check(count(array_filter($dumpStatements, fn($sql) => str_starts_with($sql, 'CREATE TABLE'))) === 29, 'Schema tables were lost');
 
 $originalEnvironment = [];
-foreach (['DB_NAME', 'DB_USER'] as $key) {
+foreach (['DB_NAME', 'DB_USER', 'BASE_URL'] as $key) {
     $originalEnvironment[$key] = [getenv($key), $_ENV[$key] ?? null, $_SERVER[$key] ?? null];
     putenv($key);
     unset($_ENV[$key], $_SERVER[$key]);
@@ -74,6 +81,7 @@ try {
     loadEnv($directory . '/.env');
     check(env('DB_PASS', '', false) === 'true', 'Literal database password was coerced');
     check(env('APP_KEY') === $settings['APP_KEY'], 'Secret key did not round-trip through .env');
+    check(env('BASE_URL', '', false) === $settings['BASE_URL'], 'Public URL did not round-trip through .env');
     check(env('SESSION_SECURE') === false && env('APP_DEBUG') === false, 'HTTP or production configuration was incorrect');
     $before = file_get_contents($directory . '/.env');
     try {
