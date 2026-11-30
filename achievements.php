@@ -156,7 +156,7 @@ head("Hero Achievements & Titles", $uid);
                     <br><small><font color="#ced6e0"><?php echo htmlspecialchars($ach['desc']); ?></font></small>
                     <br><small>Title Unlocked: <span class="lime">«<?php echo htmlspecialchars($ach['title']); ?>»</span></small>
                 </div>
-                <div style="text-align: right; min-width: 100px;">
+                <div style="text-align: center; min-width: 100px;">
                     <?php if ($isClaimed) { ?>
                         <span class="lime" style="font-size: 0.8rem;">✓ Unlocked</span><br>
                         <?php if ($isEquipped) { ?>

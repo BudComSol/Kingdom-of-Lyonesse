@@ -277,13 +277,13 @@ $count_d31 = cnt("SELECT (id) FROM `users` WHERE `time_on` > ?", array(time() - 
     Active & Past Bans: <?php echo $count_ban; ?>
 </div>
 
-<a href="/create_item.php" class="tophead">Create Equipment Set</a>
-<a href="/update.php?news=1" class="tophead">Publish News / Announcement</a>
-<a href="/update.php?analytics=1" class="tophead">Google Analytics Settings</a>
-<a href="/update.php?paypal=1" class="tophead">PayPal & Ruby Pack Settings</a>
-<a href="/update.php?dragon=1" class="tophead">Landing Page Dragon</a>
-<a href="/history_ban.php" class="tophead">Moderation & Ban List</a>
-<a href="/bot_create.php" class="tophead">Spawn NPC / AI Bot</a>
+<a href="/create_item.php" class="tophead cntr">Create Equipment Set</a>
+<a href="/update.php?news=1" class="tophead cntr">Publish News / Announcement</a>
+<a href="/update.php?analytics=1" class="tophead cntr">Google Analytics Settings</a>
+<a href="/update.php?paypal=1" class="tophead cntr">PayPal & Ruby Pack Settings</a>
+<a href="/update.php?dragon=1" class="tophead cntr">Landing Page Dragon</a>
+<a href="/history_ban.php" class="tophead cntr">Moderation & Ban List</a>
+<a href="/bot_create.php" class="tophead cntr">Spawn NPC / AI Bot</a>
 
 <?php
 foot($uid);
