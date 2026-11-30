@@ -51,7 +51,7 @@ body {
     color: var(--text-main);
     margin: 0 auto;
     background: transparent;
-    padding: 10px 8px 60px 8px;
+    padding: 10px 8px 0px 8px;
     font-family: var(--font-ui);
     line-height: 1.5;
     z-index: 1;
