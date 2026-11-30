@@ -197,7 +197,7 @@ $countRare = cnt("SELECT (id) FROM `inv` WHERE `yes` = '0' AND `id_user` = ? AND
 
 <?php
 if ($count <= 0) {
-    echo '<div class="tophead cntr">Your backpack is empty. Defeat monsters in the Dark Forest to collect loot!</div>';
+    echo '<div class="tophead cntr"><p>Your backpack is empty, defeat monsters in the Dark Forest to collect loot!</p></div>';
 }
 
 $msg_q = $BaseConnect->prepare("SELECT * FROM `inv` WHERE `id_user` = ? AND `yes` = '0' ORDER BY `set` DESC, `level` DESC");
