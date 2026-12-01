@@ -107,7 +107,7 @@ $zoneNames = array(
 $currentZone = (int)($lec['level'] ?? 1);
 ?>
 
-<div class="tophead">
+<div class="tophead cntr">
     <div class="ohh"><img class="img4" src="/images/lec/nps.png" width="50px" height="50px" alt="Guard"></div>
     <span class="lime">City Gate Guard</span><br>
     <small><p>Take heed and venture forth with great caution hardy traveller, as only the most seasoned warriors and brave, survive the terrifying monstrous creatures lurking in yonder Dark Forest.</p></small>
@@ -129,7 +129,7 @@ $user_q->execute([$currentZone]);
 
 while ($boss = $user_q->fetch(PDO::FETCH_ASSOC)) {
 ?>
-    <div class="tophead">
+    <div class="tophead cntr">
         <div class="ohh">
             <img class="imgItem" src="/images/lec/<?php echo $boss['id']; ?>.png" width="50" height="50" alt="Monster">
         </div>

@@ -59,7 +59,7 @@ head('The Bordello', $uid);
         <p class="lime">Morale active: <?php echo (int)ceil($moraleRemaining / 60); ?> minutes remaining.</p>
     <?php } ?>
 </div>
-<div class="tophead2">
+<div class="tophead2 cntr">
     <h2>Whispers and Secrets</h2>
     <p>Each secret costs <?php echo BORDELLO_SECRET_COST; ?> Coins and can be reread whenever you return.</p>
 </div>
