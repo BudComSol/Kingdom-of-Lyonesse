@@ -11,7 +11,7 @@ head("Royal Tournament", $uid);
     </div>
     <span class="lime">Adrian (Tournament Master)</span><br>
     <small>
-        The King has decreed a Royal Tournament! Earn tournament points through battles and daily tasks. The top 5 champions will receive generous royal rewards at the end of the week!
+        <p></p>The King has decreed a Royal Tournament! Earn tournament points through battles and daily tasks. The top 5 champions will receive generous royal rewards at the end of the week!</small>p>
     </small>
 </div>
 
