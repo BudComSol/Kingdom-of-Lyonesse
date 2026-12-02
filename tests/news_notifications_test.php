@@ -47,6 +47,11 @@ function visitNews() {
     return ob_get_clean();
 }
 
+check(str_contains(footerHtml(), '<a href="/chat.php">Chat</a>'), 'Chat should use the normal footer link when read');
+$user['chat_check'] = 1;
+check(str_contains(footerHtml(), '<a href="/chat.php" aria-label="Chat, unread message"><span style="text-decoration: underline">Chat</span></a>'), 'Unread chat should retain an indicator without overriding the link color');
+$user['chat_check'] = 0;
+
 check(!str_contains(footerHtml(), 'news-badge'), 'No badge should appear without news');
 $BaseConnect->exec("INSERT INTO news VALUES (1, 'First', 'Text', 0), (3, 'Second', 'Text', 0), (7, 'Third', 'Text', 0)");
 $html = footerHtml();
